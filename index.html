@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Butter &amp; Bon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Josefin+Sans:wght@400;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a sweet, cosy home bakery, playful but tidy
+   IDEA   the Butter & Bon kraft bakery box and its shop window: chocolate box lid, kraft card, bow and chef hat
+   PICTURE four arched bakery windows, one treat in each, under the script name
+   COLOUR chocolate #3b1f17 ground, kraft #d6b48a and cream #f7ecdc support, soft pink #f0a3b4 accent
+   TYPE   Dancing Script (logo lettering) + Josefin Sans spaced caps (brand cards) + Nunito text
+   LAYOUT laptop: name and sticker over a full-width row of four arches; phone: name, 2x2 arches, buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7ecdc,#22120d);--ink:light-dark(#3b1f17,#f4e6d3);--soft:light-dark(#6b4a3c,#d8c1a8);
+--card:light-dark(#fffaf2,#2f1a13);--line:light-dark(#e3cfb3,#4a2d22);
+--choc:#3b1f17;--cocoa:#5a3226;--kraft:#d6b48a;--cream:#f7ecdc;--pink:#f0a3b4;--rose:#c9566f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.caps{font-family:"Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.28em;font-weight:600}
+.script{font-family:"Dancing Script",cursive;font-weight:700;letter-spacing:0}
+h2{font:700 clamp(40px,6vw,60px)/1.05 "Dancing Script",cursive;margin:0 0 10px;text-wrap:balance}
+.lead{font-size:17px;color:var(--soft);max-width:60ch;margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;font:600 14px/1 "Josefin Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.btn.pink{background:var(--pink);color:var(--choc)}
+.btn.pink:hover{background:#f6bac7}
+.btn.line{border:1.5px solid currentColor}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--choc);color:var(--cream);border-bottom:1px solid #ffffff1a}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:50%}
+.brand span{font:700 26px/1 "Dancing Script",cursive}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+nav .links a{font:600 12px/1 "Josefin Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;padding:10px 0;opacity:.85}
+nav .links a:hover{opacity:1;color:var(--pink)}
+nav .btn{min-height:40px;padding:10px 18px;font-size:12px}
+
+/* hero: 3D brownies bursting out around the name */
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+.hero{background:radial-gradient(ellipse at 50% 45%,#5a3226 0%,var(--choc) 62%);color:var(--cream);position:relative;overflow:hidden}
+.stage{position:relative;max-width:1240px;margin:0 auto;min-height:min(88svh,820px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;padding:56px max(5vw,16px) 72px}
+.copy{position:relative;z-index:2}
+.hero h1{font:700 clamp(58px,7vw,108px)/.95 "Dancing Script",cursive;margin:0;text-shadow:0 6px 30px #00000066}
+.hero h1 .amp{color:var(--pink)}
+.hero .tag{margin:14px 0 18px;font-size:clamp(13px,1.6vw,16px)}
+.hero p.intro{max-width:46ch;margin:0 0 26px;color:#e9d6bf;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.show{position:relative;justify-self:center;width:min(100%,460px);aspect-ratio:4/5}
+.frame{position:absolute;inset:0;border-radius:999px 999px 28px 28px;overflow:hidden;border:8px solid var(--kraft);background:var(--cocoa);box-shadow:0 30px 60px -20px #000a}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:kb 32s linear infinite;animation-delay:calc(var(--i)*4s - 1s)}
+@keyframes kb{0%{opacity:0;transform:scale(1.18) translate(var(--dx),var(--dy))}3%{opacity:1}12.5%{opacity:1}15.5%{opacity:0;transform:scale(1.02) translate(0,0)}100%{opacity:0}}
+.badge{position:absolute;left:-18px;bottom:44px;z-index:2;background:var(--pink);color:var(--choc);border-radius:999px;padding:12px 20px;font:700 26px/1 "Dancing Script",cursive;box-shadow:0 10px 24px -10px #000a;transform:rotate(-6deg)}
+.badge small{display:block;font:600 11px/1.4 "Josefin Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.labels{position:absolute;inset:0;pointer-events:none}
+.labels span{position:absolute;right:-14px;top:22%;z-index:2;background:var(--cream);color:var(--choc);border-radius:999px;padding:8px 16px;font:600 12px/1 "Josefin Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:0;animation:lb 16s linear infinite;animation-delay:calc(var(--i)*4s - 1s);transform:rotate(5deg)}
+@keyframes lb{0%{opacity:0}5%{opacity:1}25%{opacity:1}30%{opacity:0}100%{opacity:0}}
+.hat{position:absolute;top:-30px;right:16%;width:74px;color:var(--cream);transform:rotate(14deg);z-index:2}
+.scrollcue{display:none;position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:5;font-size:12px;opacity:.75;text-decoration:none}
+.treats{background:var(--choc);color:var(--cream);padding-top:8px}
+.treats h2{text-align:center;margin-bottom:28px}
+.arches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.arch{position:relative;margin:0;text-decoration:none;color:var(--cream)}
+.arch .win{aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;border:6px solid var(--kraft);background:var(--cocoa);box-shadow:0 18px 0 -6px #00000033}
+.arch img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.arch:hover img{transform:scale(1.06)}
+.arch figcaption{text-align:center;margin-top:14px;font-size:13px}
+.arch figcaption b{display:block;font:700 26px/1.1 "Dancing Script",cursive;letter-spacing:0;text-transform:none;color:var(--pink);margin-bottom:4px}
+.arch:nth-child(even){transform:translateY(22px)}
+.scallop{height:22px;background:radial-gradient(circle at 11px 0,var(--choc) 11px,transparent 11.5px) 0 0/22px 22px repeat-x;background-color:var(--bg)}
+
+/* ribbon */
+.ribbon{background:var(--pink);color:var(--choc);overflow:hidden;padding:14px 0;transform:rotate(-1.2deg);margin:28px -10px 8px;border-block:2px dashed #3b1f1755}
+.ribbon .track{display:flex;gap:32px;width:max-content;animation:roll 32s linear infinite;font:600 15px/1 "Josefin Sans",sans-serif;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.ribbon .track span::after{content:"♡";margin-left:32px;color:var(--rose)}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* making of */
+.making .head{display:block;text-align:center;margin-bottom:48px}
+.making .lead{margin:0 auto}
+.tl{position:relative;max-width:1080px;margin:0 auto}
+.tl .rail{position:absolute;top:0;bottom:0;left:50%;width:6px;margin-left:-3px;border-radius:6px;background:var(--line)}
+.tl .fill{position:absolute;top:0;left:0;right:0;height:var(--fh,0%);border-radius:6px;background:linear-gradient(var(--pink),var(--rose))}
+.st{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,8vw,110px);align-items:center;padding-block:28px}
+.st .media{position:relative;aspect-ratio:4/5;max-width:400px;width:100%;justify-self:end;border-radius:999px 999px 26px 26px;overflow:hidden;border:6px solid var(--kraft);background:var(--cocoa);box-shadow:0 18px 30px -18px #3b1f1799;transform:translateY(24px) rotate(-2deg);opacity:.35;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.st .media img,.st .media video{width:100%;height:100%;object-fit:cover}
+.st .live{position:absolute;top:18%;left:14px;background:var(--choc);color:var(--cream);font-size:12px;padding:5px 10px;border-radius:999px;display:flex;gap:6px;align-items:center}
+.st .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink)}
+.st .tx{max-width:420px}
+.st .k{font-size:12px;color:var(--rose)}
+.st h3{font:700 clamp(34px,4vw,44px)/1.05 "Dancing Script",cursive;margin:6px 0 8px}
+.st p{margin:0;color:var(--soft);font-size:17px}
+.st .dot{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;color:var(--rose);transition:background .4s,border-color .4s}
+.st .dot svg{width:28px;height:14px}
+.st.on .dot{background:var(--pink);border-color:var(--rose);color:var(--choc)}
+.st.on .media{transform:none;opacity:1}
+.st:nth-child(odd of .st) .media{order:2;justify-self:start;transform:translateY(24px) rotate(2deg)}
+.st:nth-child(odd of .st).on .media{transform:none}
+.st:nth-child(odd of .st) .tx{justify-self:end;text-align:right}
+.making .end{text-align:center;margin-top:36px}
+@media(max-width:700px){
+.tl .rail{left:21px}
+.st{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 0 20px 60px}
+.st .dot{left:21px;top:40px}
+.st .media,.st:nth-child(odd of .st) .media{order:0;justify-self:start;max-width:100%}
+.st:nth-child(odd of .st) .tx{justify-self:start;text-align:left}
+}
+
+/* menu */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:34px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600}
+.pill svg{width:18px;height:18px;color:var(--rose)}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.item{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.item img{width:100%;height:100%;object-fit:cover;min-height:240px}
+.item .txt{padding:24px 24px 22px;display:flex;flex-direction:column}
+.item h3{font:700 32px/1.05 "Dancing Script",cursive;margin:0 0 4px}
+.item .sub{font-size:12px;color:var(--soft);margin:0 0 14px}
+.item ul{list-style:none;margin:0;padding:0}
+.item li{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.item li:last-child{border:0}
+.item li .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.item li .p{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.item li .p.dm{color:var(--rose);font-weight:700;font-size:14px}
+.item .note{margin-top:auto;padding-top:12px;font-size:14px;color:var(--soft)}
+.extra{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;background:var(--kraft);color:var(--choc);border-radius:26px;padding:24px clamp(20px,3vw,36px)}
+.extra svg{width:64px;height:64px;flex:none}
+.extra h3{font:700 32px/1 "Dancing Script",cursive;margin:0}
+.extra p{margin:4px 0 0;max-width:52ch}
+.extra .btn{margin-left:auto;background:var(--choc);color:var(--cream)}
+
+/* order */
+.order{background:var(--cocoa);color:var(--cream)}
+.order .lead{color:#e9d6bf}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:36px}
+.step{background:#ffffff0f;border:1.5px dashed #d6b48a88;border-radius:26px;padding:28px 24px}
+.step .ic{width:64px;height:64px;border-radius:50%;background:var(--kraft);color:var(--choc);display:grid;place-items:center;margin-bottom:16px}
+.step .ic svg{width:30px;height:30px}
+.step h3{font:700 30px/1.1 "Dancing Script",cursive;margin:0 0 6px;color:var(--pink)}
+.step p{margin:0;color:#efdfca}
+
+/* reel */
+.reel .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.phone{background:var(--choc);padding:12px;border-radius:42px;box-shadow:0 0 0 2px var(--kraft),0 24px 48px -24px #3b1f1799}
+.phone video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:32px;background:#000}
+.reel blockquote{margin:22px 0 26px;padding:18px 22px;border-left:4px solid var(--pink);background:var(--card);border-radius:0 18px 18px 0;font-size:17px}
+.reel .btn.line{color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+/* close + footer */
+.close{background:var(--pink);color:var(--choc);text-align:center}
+.close h2{font-size:clamp(44px,7vw,76px)}
+.close p{max-width:50ch;margin:0 auto 26px;font-size:17px}
+.close .btn{background:var(--choc);color:var(--cream)}
+.close .bow{width:80px;margin:0 auto 6px;color:var(--choc)}
+footer{background:var(--choc);color:#e9d6bf}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;justify-content:space-between}
+footer .brand img{width:64px;height:64px}
+footer .brand span{font-size:34px;color:var(--cream)}
+footer .small{font-size:14px}
+footer a{color:var(--pink)}
+
+@media(max-width:900px){
+.menu{grid-template-columns:minmax(0,1fr)}
+.steps{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+.stage{grid-template-columns:minmax(0,1fr);padding:36px 16px 56px;min-height:0}
+.show{width:min(86%,380px);order:-1}
+.badge{left:-8px}.labels span{right:-8px}
+nav .links{display:none}
+.arches{grid-template-columns:repeat(2,minmax(0,1fr))}
+.arch:nth-child(even){transform:none}
+.hero .top{grid-template-columns:minmax(0,1fr)}
+.sticker{display:none}
+.reel .wrap{grid-template-columns:minmax(0,1fr)}
+.phone{max-width:300px;margin:0 auto}
+}
+@media(max-width:520px){
+.item{grid-template-columns:minmax(0,1fr)}
+.item img{aspect-ratio:4/3;min-height:0;height:auto}
+.extra .btn{margin-left:0}
+.hero .cta .btn{flex:1 1 auto;justify-content:center;white-space:nowrap;letter-spacing:.12em;padding:12px 16px}
+}
+@media(prefers-reduced-motion:reduce){.frame img,.labels span{animation:none}.frame img:first-child,.labels span:first-child{opacity:1}.st .media{transition:none}.ribbon .track{animation:none}.btn,.arch img{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="hat" viewBox="0 0 64 64"><path d="M18 40c-7 0-11-5-11-11 0-7 6-12 13-11 2-6 7-9 12-9s10 3 12 9c7-1 13 4 13 11 0 6-4 11-11 11z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M18 40v12h28V40M18 46h28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+  <symbol id="bow" viewBox="0 0 80 40"><path d="M40 20C31 8 14 4 10 10s4 20 30 10C66 30 74 16 70 10S49 8 40 20zM40 20l-12 16M40 20l12 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="20" r="3.4" fill="currentColor"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="currentColor"/></symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.png" alt="Butter &amp; Bon logo"><span>Butter &amp; Bon</span></a>
+    <div class="links"><a href="#making">How we bake</a><a href="#menu">Menu</a><a href="#order">How to order</a><a href="#reel">Reel</a></div>
+    <a class="btn pink" href="https://ig.me/m/butterandbon_"><svg><use href="#ig"/></svg>Order</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="stage" id="stage">
+    <div class="copy">
+      <h1>Butter <span class="amp">&amp;</span> Bon</h1>
+      <div class="tag caps">Little treats, lots of love</div>
+      <p class="intro">A home bakery in Murree, baking fudgy brownies, layered dessert cups, gooey Cinna-Bon rolls and buttercream cupcakes, all made fresh to order.</p>
+      <div class="cta">
+        <a class="btn pink" href="https://ig.me/m/butterandbon_"><svg><use href="#ig"/></svg>DM to order</a>
+        <a class="btn line" href="#making">See how we bake</a>
+      </div>
+    </div>
+    <div class="show">
+      <svg class="hat" viewBox="0 0 64 64" aria-hidden="true"><use href="#hat"/></svg>
+      <div class="frame"><img src="img/brownies-a.jpg" alt="Box of assorted brownies" style="--i:0;--dx:-3%;--dy:2%" ><img src="img/cups-a.jpg" alt="Layered dessert cups" style="--i:1;--dx:3%;--dy:-2%" loading="lazy"><img src="img/rolls-a.jpg" alt="Glazed cinnamon rolls in a box" style="--i:2;--dx:-2%;--dy:-3%" loading="lazy"><img src="img/cupcakes-a.jpg" alt="Pink and chocolate cupcakes" style="--i:3;--dx:2%;--dy:3%" loading="lazy"><img src="img/brownies-b.jpg" alt="Brownie box with Oreo and fudge brownies" style="--i:4;--dx:3%;--dy:2%" loading="lazy"><img src="img/cups-b.jpg" alt="Bon Bon dessert cup" style="--i:5;--dx:-3%;--dy:-2%" loading="lazy"><img src="img/rolls-b.jpg" alt="Cinna-Bon rolls in a Butter &amp; Bon box" style="--i:6;--dx:2%;--dy:-3%" loading="lazy"><img src="img/cupcakes-b.jpg" alt="Cupcakes on a cake stand" style="--i:7;--dx:-2%;--dy:3%" loading="lazy"></div>
+      <div class="labels" aria-hidden="true"><span style="--i:0">Fudgy brownies</span><span style="--i:1">Dessert cups</span><span style="--i:2">Cinna-Bon rolls</span><span style="--i:3">Cupcakes</span></div>
+      <div class="badge">Baked fresh<small>Murree</small></div>
+    </div>
+    <a class="scrollcue caps" href="#making">Scroll ↓</a>
+  </div>
+</header>
+<section class="band treats">
+  <div class="wrap">
+    <h2>Our treats</h2>
+    <div class="arches">
+      <a class="arch" href="#menu"><figure style="margin:0"><div class="win"><img src="img/brownies-a.jpg" alt="Box of six assorted brownies"></div><figcaption class="caps"><b>Brownies</b>Rich, fudgy</figcaption></figure></a>
+      <a class="arch" href="#menu"><figure style="margin:0"><div class="win"><img src="img/cups-a.jpg" alt="Oreo, tres leches and Bon Bon dessert cups"></div><figcaption class="caps"><b>Dessert cups</b>Layered, creamy</figcaption></figure></a>
+      <a class="arch" href="#menu"><figure style="margin:0"><div class="win"><img src="img/rolls-a.jpg" alt="Six glazed cinnamon rolls in a kraft box"></div><figcaption class="caps"><b>Cinna-Bon rolls</b>Soft, glazed</figcaption></figure></a>
+      <a class="arch" href="#menu"><figure style="margin:0"><div class="win"><img src="img/cupcakes-a.jpg" alt="Pink, vanilla and chocolate cupcakes on a rack"></div><figcaption class="caps"><b>Cupcakes</b>Fresh, fluffy</figcaption></figure></a>
+    </div>
+  </div>
+</section>
+<div class="scallop" aria-hidden="true"></div>
+
+<div class="ribbon" aria-hidden="true"><div class="track">
+  <span>Fudgy brownies</span><span>Dessert cups</span><span>Cinna-Bon rolls</span><span>Cupcakes</span><span>Cake pops</span><span>Banana bread</span><span>Made in Murree</span>
+  <span>Fudgy brownies</span><span>Dessert cups</span><span>Cinna-Bon rolls</span><span>Cupcakes</span><span>Cake pops</span><span>Banana bread</span><span>Made in Murree</span>
+</div></div>
+
+<main>
+<section class="band making" id="making">
+  <div class="wrap">
+    <div class="head">
+      <h2>From batter to box</h2>
+      <p class="lead">Here's how a batch of our cupcakes comes together, start to finish, in our home kitchen in Murree.</p>
+    </div>
+    <div class="tl" id="tl">
+      <div class="rail"><div class="fill"></div></div>
+      <div class="st"><div class="media"><img src="img/mk-batter.jpg" alt="It starts with batter" loading="lazy"></div><div class="dot"><svg viewBox="0 0 80 40"><use href="#bow"/></svg></div><div class="tx"><div class="k caps">Step 1 of 6</div><h3>It starts with batter</h3><p>Fresh vanilla and chocolate batter is spooned into pretty pink cases.</p></div></div>
+      <div class="st"><div class="media"><video src="img/mk-oven.mp4" poster="img/mk-oven.jpg" muted loop playsinline preload="none" aria-label="Into the oven"></video><span class="live">Real footage</span></div><div class="dot"><svg viewBox="0 0 80 40"><use href="#bow"/></svg></div><div class="tx"><div class="k caps">Step 2 of 6</div><h3>Into the oven</h3><p>In they go, rising slowly while the whole kitchen starts to smell like cake.</p></div></div>
+      <div class="st"><div class="media"><img src="img/mk-tray.jpg" alt="Fresh out of the oven" loading="lazy"></div><div class="dot"><svg viewBox="0 0 80 40"><use href="#bow"/></svg></div><div class="tx"><div class="k caps">Step 3 of 6</div><h3>Fresh out of the oven</h3><p>Golden domes, still warm, straight out of the tin.</p></div></div>
+      <div class="st"><div class="media"><video src="img/mk-rack.mp4" poster="img/mk-rack.jpg" muted loop playsinline preload="none" aria-label="Cooling on the rack"></video><span class="live">Real footage</span></div><div class="dot"><svg viewBox="0 0 80 40"><use href="#bow"/></svg></div><div class="tx"><div class="k caps">Step 4 of 6</div><h3>Cooling on the rack</h3><p>Vanilla and chocolate sponges rest on the rack before any frosting goes on.</p></div></div>
+      <div class="st"><div class="media"><video src="img/mk-frost.mp4" poster="img/mk-frost.jpg" muted loop playsinline preload="none" aria-label="Pretty pink swirls"></video><span class="live">Real footage</span></div><div class="dot"><svg viewBox="0 0 80 40"><use href="#bow"/></svg></div><div class="tx"><div class="k caps">Step 5 of 6</div><h3>Pretty pink swirls</h3><p>The fun part: dreamy buttercream piped into soft pink swirls.</p></div></div>
+      <div class="st"><div class="media"><img src="img/mk-box.jpg" alt="Boxed with love" loading="lazy"></div><div class="dot"><svg viewBox="0 0 80 40"><use href="#bow"/></svg></div><div class="tx"><div class="k caps">Step 6 of 6</div><h3>Boxed with love</h3><p>Packed into a Butter &amp; Bon box, ready for pickup or delivery.</p></div></div>
+    </div>
+    <div class="end"><a class="btn pink" href="https://ig.me/m/butterandbon_"><svg><use href="#ig"/></svg>Order a fresh batch</a></div>
+  </div>
+</section>
+<section class="band" id="menu">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>The menu</h2>
+        <p class="lead">Mix and match a box for a chai date, a birthday or a just-because treat. Prices are per item in Pakistani rupees.</p>
+      </div>
+      <span class="pill"><svg><use href="#heart"/></svg>Advance orders preferred</span>
+    </div>
+    <div class="menu" id="menuGrid"></div>
+  </div>
+</section>
+
+<section class="band order" id="order">
+  <div class="wrap">
+    <h2>How to order</h2>
+    <p class="lead">Everything is baked to order in our home kitchen, so a little notice goes a long way.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="ic"><svg viewBox="0 0 24 24"><use href="#ig"/></svg></div>
+        <h3>Send us a DM</h3>
+        <p>Message <a href="https://instagram.com/butterandbon_">@butterandbon_</a> on Instagram with the treats you'd like, how many, and the date you need them.</p>
+      </div>
+      <div class="step">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-4 9 4-9 4zM3 8v9l9 4 9-4V8M12 12v9"/></svg></div>
+        <h3>Pickup or delivery</h3>
+        <p>Choose whichever suits you. We'll confirm your total and the pickup or delivery details right there in the chat.</p>
+      </div>
+      <div class="step">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <h3>Order ahead</h3>
+        <p>Advance orders are preferred, especially for parties, dawats and birthday boxes, so everything arrives fresh.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band reel" id="reel">
+  <div class="wrap">
+    <div class="phone"><video src="img/reel.mp4" poster="img/reel-poster.jpg" controls muted playsinline loop preload="metadata" aria-label="Cupcake baking reel from the Butter &amp; Bon kitchen"></video></div>
+    <div>
+      <h2>Watch the full reel</h2>
+      <p class="lead">From batter to oven to the prettiest pink swirls. A peek at a cupcake bake day at Butter &amp; Bon.</p>
+      <blockquote>Soft vanilla and rich chocolate cupcakes, all homemade in Murree. Little treats, lots of love.</blockquote>
+      <div class="cta">
+        <a class="btn pink" href="https://ig.me/m/butterandbon_"><svg><use href="#ig"/></svg>Order cupcakes</a>
+        <a class="btn line" href="https://instagram.com/butterandbon_">Follow along</a>
+      </div>
+      <div class="facts">
+        <span class="pill"><svg><use href="#heart"/></svg>Homemade in Murree</span>
+        <span class="pill"><svg><use href="#heart"/></svg>Pickup and delivery</span>
+        <span class="pill"><svg><use href="#heart"/></svg>Birthdays and parties</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band close">
+  <div class="wrap">
+    <svg class="bow" viewBox="0 0 80 40" aria-hidden="true"><use href="#bow"/></svg>
+    <h2>Craving something sweet?</h2>
+    <p>Send us a message with your order and date, and we'll get baking.</p>
+    <a class="btn" href="https://ig.me/m/butterandbon_"><svg><use href="#ig"/></svg>DM @butterandbon_</a>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo.png" alt=""><span>Butter &amp; Bon</span></a>
+    <div class="small">
+      Home bakery · Murree, Pakistan<br>
+      Orders by Instagram DM: <a href="https://instagram.com/butterandbon_">@butterandbon_</a><br>
+      © 2026 Butter &amp; Bon
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const menu=[
+    {name:"Brownies",sub:"Crackly tops, melty middles",img:"brownies-b",alt:"Brownie box with Oreo, fudge and nut brownies",items:[["Classic Fudge",375],["Biscoff",385],["Oreo",380]],note:"Mix and match your box."},
+    {name:"Dessert cups",sub:"Layer after layer of joy",img:"cups-b",alt:"Three layered dessert cups",items:[["Tres Leches",400],["Oreo",450],["Bon Bon",450]],note:"Great for dawats and parties."},
+    {name:"Cinna-Bon rolls",sub:"Soft, gooey and glazed",img:"rolls-b",alt:"Glazed cinnamon rolls in a Butter & Bon box",items:[["Classic Glaze",450]],note:"Best warm with chai on a chilly Murree day."},
+    {name:"Cupcakes",sub:"Vanilla and chocolate sponge",img:"cupcakes-b",alt:"Cupcakes with pink and chocolate buttercream",items:[["Cupcake box",null]],note:"Buttercream swirls in pink, cream and chocolate. Custom colours for birthdays."}
+  ];
+  const price=p=>p==null?'<span class="p dm">DM for price</span>':`<span class="p">Rs ${p}</span>`;
+  const html=menu.map(m=>`<article class="item">
+    <img src="img/${m.img}.jpg" alt="${m.alt}" loading="lazy">
+    <div class="txt"><h3>${m.name}</h3><p class="sub caps">${m.sub}</p>
+    <ul>${m.items.map(([n,p])=>`<li><span>${n}</span><span class="dots"></span>${price(p)}</li>`).join('')}</ul>
+    <p class="note">${m.note}</p></div></article>`).join('')+
+    `<div class="extra"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#hat"/></svg>
+    <div><h3>Also from our oven</h3><p>Cake pops and banana bread are on the menu too. Send us a DM for prices and flavours.</p></div>
+    <a class="btn" href="https://ig.me/m/butterandbon_">Ask for prices</a></div>`;
+  document.getElementById('menuGrid').innerHTML=html;
+
+  /* scroll: timeline fills */
+  const tl=document.getElementById('tl'),fill=tl.querySelector('.fill'),steps=[...tl.querySelectorAll('.st')];
+  let tick=false;
+  const onScroll=()=>{tick=false;const vh=innerHeight;
+    
+    const r=tl.getBoundingClientRect();const f=Math.max(0,Math.min(1,(vh*.6-r.top)/r.height));fill.style.setProperty('--fh',(f*100).toFixed(1)+'%');fill.style.height=(f*100).toFixed(1)+'%';
+    steps.forEach(st=>{const b=st.getBoundingClientRect();st.classList.toggle('on',b.top<vh*.72)})};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+  /* play footage only while in view */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';const p=v.play();if(p)p.catch(()=>{})}else v.pause()}),{threshold:.35});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tl.querySelectorAll('video').forEach(v=>io.observe(v));
+  else tl.querySelectorAll('video').forEach(v=>{v.controls=true});
+}
+</script>
+</body>
+</html>
